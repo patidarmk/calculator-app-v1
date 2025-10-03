@@ -28,7 +28,7 @@ const functions = { sin: "sin", cos: "cos", tan: "tan", log: "log" };
 const constants = { π: "π", e: "e" };
 
 const Index = () => {
-  const { current, error, append, clear, backspace, evaluate, insertFunction, insertConstant } = useCalculator();
+  const { current, error, append, clear, backspace, evaluate, insertFunction, insertConstant, square, toggleSign } = useCalculator();
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -74,7 +74,7 @@ const Index = () => {
     } else if (label === "=") {
       evaluate();
     } else if (label === "±") {
-      append("-");
+      toggleSign();
     } else if (functions[label as keyof typeof functions]) {
       insertFunction(functions[label as keyof typeof functions]);
     } else if (constants[label as keyof typeof constants]) {
@@ -82,7 +82,7 @@ const Index = () => {
     } else if (label === "√") {
       insertFunction("sqrt");
     } else if (label === "x²") {
-      setCurrent((prev) => `(${prev})^2`);
+      square();
     } else if (label === "xʸ") {
       append("^");
     } else {
@@ -118,7 +118,7 @@ const Index = () => {
                   key={label}
                   label={label}
                   onClick={() => handleButtonClick(label)}
-                  variant={label === "=" ? "primary" : "secondary"}
+                  variant={label === "=" ? "default" : "secondary"}
                   className={label === "=" ? "col-span-2" : ""}
                 />
               ))}

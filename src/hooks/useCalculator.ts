@@ -80,8 +80,23 @@ export function useCalculator() {
     setCurrent((prev) => prev + constValue);
   };
 
+  const square = () => {
+    setError(null);
+    setCurrent((prev) => `(${prev})^2`);
+  };
+
+  const toggleSign = () => {
+    setError(null);
+    if (current.startsWith("-")) {
+      setCurrent(current.slice(1));
+    } else {
+      setCurrent("-" + current);
+    }
+  };
+
   return {
     current,
+    setCurrent,
     error,
     history,
     append,
@@ -92,5 +107,7 @@ export function useCalculator() {
     deleteHistoryItem,
     insertFunction,
     insertConstant,
+    square,
+    toggleSign,
   };
 }

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 interface CalculatorButtonProps {
   label: string;
   onClick: () => void;
-  variant?: "primary" | "secondary" | "destructive" | "outline" | "ghost";
+  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost";
   className?: string;
   disabled?: boolean;
 }
@@ -21,7 +21,7 @@ export const CalculatorButton = React.forwardRef<HTMLButtonElement, CalculatorBu
         disabled={disabled}
         className={cn(
           "h-16 text-lg font-bold rounded-md flex-1 m-1 shadow-md hover:shadow-lg transition-all",
-          variant === "primary" && "bg-blue-600 hover:bg-blue-700 text-white",
+          variant === "default" && "bg-blue-600 hover:bg-blue-700 text-white",
           variant === "secondary" && "bg-gray-200 hover:bg-gray-300 text-gray-800",
           variant === "destructive" && "bg-red-600 hover:bg-red-700 text-white",
           className

@@ -11,7 +11,7 @@ import { useCalculator } from "@/hooks/useCalculator";
 import { Calculator, Trash2 } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
 
-const HistoryPage = () => {
+const History = () => {
   const { history, clearHistory, deleteHistoryItem } = useCalculator();
   const navigate = useNavigate();
 
@@ -79,4 +79,4 @@ const HistoryPage = () => {
   );
 };
 
-export default HistoryPage;
+export default History;

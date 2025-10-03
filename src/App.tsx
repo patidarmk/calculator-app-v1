@@ -4,8 +4,7 @@ import {
   RouterProvider, 
   createRootRoute, 
   createRoute as createTanStackRoute, 
-  Outlet,
-  createFileRoute,
+  Outlet 
 } from '@tanstack/react-router'
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -32,42 +31,45 @@ const rootRoute = createRootRoute({
   ),
 })
 
-// Create routes
-const indexRoute = createFileRoute('/')({
+// Create index route
+const indexRoute = createTanStackRoute({
   getParentRoute: () => rootRoute,
+  path: '/',
   component: Index,
 })
 
-const historyRoute = createFileRoute('/history')({
+// Create history route
+const historyRoute = createTanStackRoute({
   getParentRoute: () => rootRoute,
+  path: '/history',
   component: History,
 })
 
-const aboutRoute = createFileRoute('/about')({
+// Create about route
+const aboutRoute = createTanStackRoute({
   getParentRoute: () => rootRoute,
+  path: '/about',
   component: About,
 })
 
-const contactRoute = createFileRoute('/contact')({
+// Create contact route
+const contactRoute = createTanStackRoute({
   getParentRoute: () => rootRoute,
+  path: '/contact',
   component: Contact,
 })
 
-const notFoundRoute = createFileRoute('/_notfound')({
+// Create not found route (catch-all)
+const notFoundRoute = createTanStackRoute({
   getParentRoute: () => rootRoute,
+  path: '$*', // Catch-all for 404
   component: NotFound,
 })
 
 // Create route tree
-const routeTree = rootRoute.addChildren([
-  indexRoute,
-  historyRoute,
-  aboutRoute,
-  contactRoute,
-  notFoundRoute,
-])
+const routeTree = rootRoute.addChildren([indexRoute, historyRoute, aboutRoute, contactRoute, notFoundRoute])
 
-// Create router
+// Create router with proper TypeScript configuration
 const router = createRouter({ 
   routeTree,
   defaultPreload: 'intent' as const,
@@ -75,7 +77,7 @@ const router = createRouter({
   notFoundRoute,
 })
 
-// Register for type safety
+// Register router for type safety
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
